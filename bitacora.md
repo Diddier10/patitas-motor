@@ -43,3 +43,94 @@ cabeza
 ```
 
 El recorrido iniciado en `cabeza` ahora solo imprime la vacunación, porque esa referencia ya no conduce al nodo de control. Los otros nodos aún existen en memoria, pero sin una referencia que parta de `cabeza` ya no forman parte de la cadena accesible desde ella.
+
+## MiniReto 2 · El historial clínico como lista enlazada
+
+### Antes de programar: inserciones y referencias que cambian
+
+En una lista vacía, ambas referencias (`cabeza` y `cola`) pasan a señalar el nodo nuevo. Al agregar al final de una lista no vacía, el nodo que era `cola` enlaza al nodo nuevo y `cola` se actualiza. Al agregar al inicio, el nodo nuevo enlaza a la antigua `cabeza` y `cabeza` se actualiza. `tamanio` aumenta una vez en cada operación.
+
+#### Agregar al final: lista vacía
+
+```text
+cabeza ──┐
+         ▼
+      [nuevo | null]
+         ▲
+         │
+        cola
+tamanio = 1
+```
+
+#### Agregar al inicio: lista vacía
+
+```text
+cabeza ──┐
+         ▼
+      [nuevo | null]
+         ▲
+         │
+        cola
+tamanio = 1
+```
+
+#### Agregar al final: un nodo
+
+```text
+cabeza ──▶ [A | siguiente] ──▶ [nuevo | null]
+                                  ▲
+                                  │
+                                 cola
+tamanio: 1 → 2
+```
+
+#### Agregar al inicio: un nodo
+
+```text
+cabeza
+  │
+  ▼
+[nuevo | siguiente] ──▶ [A | null]
+                            ▲
+                            │
+                           cola
+tamanio: 1 → 2
+```
+
+#### Agregar al final: varios nodos
+
+```text
+cabeza ──▶ [A] ──▶ [B] ──▶ [nuevo | null]
+                              ▲
+                              │
+                             cola
+tamanio: n → n + 1
+```
+
+#### Agregar al inicio: varios nodos
+
+```text
+cabeza
+  │
+  ▼
+[nuevo] ──▶ [A] ──▶ [B | null]
+                        ▲
+                        │
+                       cola
+tamanio: n → n + 1
+```
+
+### Complejidad de las operaciones
+
+| Método | Complejidad | Motivo |
+| --- | --- | --- |
+| `agregarAlFinal(dato)` | O(1) | Usa la referencia `cola`; no recorre los nodos. |
+| `agregarAlInicio(dato)` | O(1) | Actualiza las referencias del primer nodo directamente. |
+| `recorrer(callback)` | O(n) | Visita una vez cada nodo. |
+| `aArreglo()` | O(n) | Recorre todos los nodos para copiar sus datos. |
+| `estaVacia()` | O(1) | Consulta `tamanio`. |
+| `obtenerTamanio()` | O(1) | Devuelve `tamanio`. |
+
+### Casos de prueba
+
+`pruebas/lista.js` comprueba agregar al final y al inicio en una lista vacía, agregar al inicio y al final con un nodo, y agregar al final y al inicio con varios nodos. En cada inserción revisa las referencias `cabeza` y `cola`, el tamaño y el orden de `aArreglo()`.
