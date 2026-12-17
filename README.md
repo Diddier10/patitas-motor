@@ -10,7 +10,11 @@ Se define la clase `Nodo`, que guarda una atención clínica en `dato` y una ref
 
 ### MiniReto 2 · El historial clínico como lista enlazada
 
-`src/ListaEnlazada.js` implementa inserción al inicio y al final, recorrido con callback y conversión a arreglo. Los seis casos de inserción y la función `recorrer` se verifican con:
+`src/ListaEnlazada.js` implementa inserción al inicio y al final, recorrido con callback y conversión a arreglo.
+
+### MiniReto 3 · Corregir el historial sin romper la cadena
+
+La lista agrega búsqueda por condición, inserción después de un nodo y eliminación del primer dato coincidente. `insertarDespuesDe` devuelve `true` si insertó y `false` si no encontró el nodo; `eliminar` y `buscar` devuelven `null` cuando no hay coincidencia. Los seis casos borde y las otras operaciones se verifican con:
 
 ```bash
 node pruebas/lista.js
@@ -31,5 +35,5 @@ La salida muestra las tres atenciones en orden cronológico, el costo total y el
 - `src/Nodo.js`: clase que representa un nodo.
 - `src/ListaEnlazada.js`: lista enlazada con referencias a cabeza y cola.
 - `pruebas/nodos.js`: creación, enlace y recorrido manual de atenciones.
-- `pruebas/lista.js`: casos de inserción y recorrido de la lista.
+- `pruebas/lista.js`: casos de inserción, búsqueda, recorrido y eliminación de la lista.
 - `bitacora.md`: diagramas y notas de los mini retos.

@@ -134,3 +134,58 @@ tamanio: n → n + 1
 ### Casos de prueba
 
 `pruebas/lista.js` comprueba agregar al final y al inicio en una lista vacía, agregar al inicio y al final con un nodo, y agregar al final y al inicio con varios nodos. En cada inserción revisa las referencias `cabeza` y `cola`, el tamaño y el orden de `aArreglo()`.
+
+## MiniReto 3 · Corregir el historial sin romper la cadena
+
+### Antes de programar: eliminar nodos
+
+En cada dibujo, `X` es el nodo que se elimina. La referencia anterior debe saltarlo, o `cabeza` debe avanzar cuando se elimina el primero. Si se elimina el último, la referencia `cola` pasa al nodo anterior.
+
+#### Eliminar la cabeza
+
+```text
+Antes:   cabeza ──▶ [X] ──▶ [B] ──▶ [C | null]
+                                      ▲
+                                      │
+                                     cola
+Después: cabeza ─────────▶ [B] ──▶ [C | null]
+                                      ▲
+                                      │
+                                     cola
+```
+
+#### Eliminar un nodo intermedio
+
+```text
+Antes:   cabeza ──▶ [A] ──▶ [X] ──▶ [C | null]
+                                       ▲
+                                       │
+                                      cola
+Después: cabeza ──▶ [A] ─────────▶ [C | null]
+                                       ▲
+                                       │
+                                      cola
+```
+
+#### Eliminar la cola
+
+```text
+Antes:   cabeza ──▶ [A] ──▶ [B] ──▶ [X | null]
+                                       ▲
+                                       │
+                                      cola
+Después: cabeza ──▶ [A] ──▶ [B | null]
+                            ▲
+                            │
+                           cola
+```
+
+### Complejidad de las operaciones
+
+| Método | Complejidad | Motivo |
+| --- | --- | --- |
+| `buscar(condicion)` | O(n) | Puede revisar todos los nodos hasta encontrar el primero que cumple. |
+| `insertarDespuesDe(condicion, dato)` | O(n) | Recorre para encontrar el nodo; enlazarlo después cuesta O(1). |
+| `eliminar(condicion)` | O(n) | Recorre para hallar el nodo y conservar su referencia anterior; ajustar enlaces cuesta O(1). |
+
+Eliminar la cola de una lista simplemente enlazada requiere recorrerla porque cada nodo solo conoce al siguiente. Para actualizar `cola`, primero hay que encontrar el nodo cuyo `siguiente` apunta a la cola actual; no existe un enlace directo hacia el nodo anterior.
