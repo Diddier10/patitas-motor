@@ -346,3 +346,31 @@ El paso 7 vacía la pila de rehacer porque se ejecuta una acción nueva después
 | `Editor.deshacer()` / `rehacer()` | O(n) | El cambio de pila cuesta O(1), pero restaurar o quitar una atención de la lista puede requerir recorrerla. |
 
 `pruebas/editor.js` comprueba la secuencia indicada, los estados de ambas pilas y el historial después de cada acción. También verifica que deshacer y rehacer con pilas vacías no produzcan errores.
+
+## MiniReto 8 · Integración Patitas v0.2
+
+### Registro y corrección de una atención
+
+Al terminar la consulta de Toby (08:20), se simula que su control de vacunas se registra por error en el historial de Max. El editor deshace ese agregado; la verificación confirma que el historial equivocado quedó vacío. Luego la atención se registra en Toby y la nueva acción limpia la pila de rehacer.
+
+| Momento | Historial Toby | Historial Max | Pila deshacer (tope primero) | Pila rehacer (tope primero) |
+| --- | --- | --- | --- | --- |
+| Antes del error | `[]` | `[]` | `[]` | `[]` |
+| Registro equivocado | `[]` | `[Toby 08:00]` | `[Agregar Toby-08:00]` | `[]` |
+| Después de deshacer | `[]` | `[]` | `[]` | `[Agregar Toby-08:00]` |
+| Registro correcto | `[Toby 08:00]` | `[]` | `[Agregar Toby-08:00]` | `[]` |
+
+La atención queda guardada cuando termina cada consulta. Al final se comprueba que las siete atenciones terminaron en el historial de su propia mascota. La validación de sala vacía llama a `Recepcion.llamarSiguiente()`, que devuelve `null` y muestra un mensaje sin lanzar un error.
+
+### Estructuras de Patitas v0.2
+
+| Estructura | Principio | Uso en Patitas | Complejidad de operaciones principales |
+| --- | --- | --- | --- |
+| `Nodo` | Enlace secuencial | Guarda un dato y la referencia al siguiente nodo. | Leer o cambiar `siguiente`: O(1). |
+| `ListaEnlazada` | Secuencial | Mantiene el historial clínico de cada mascota. | Agregar al inicio/final: O(1); recorrer, buscar o eliminar por condición: O(n); acceder por posición: O(n). |
+| `RegistroClinico` (`Map`) | Índice por clave | Encuentra la lista de una mascota por su nombre. | Consultar o crear historial: O(1) promedio; agregar atención al final: O(1). |
+| `Cola` | FIFO | Conserva el orden de llegada de turnos del mismo tipo. | Encolar, desencolar, consultar frente y tamaño: O(1). |
+| `Recepcion` | Prioridad con dos colas FIFO | Atiende primero urgencias y conserva FIFO en cada grupo. | Registrar llegada y llamar siguiente: O(1). |
+| `Pila` | LIFO | Guarda acciones pendientes de deshacer y rehacer. | Apilar, desapilar, consultar tope y vaciar: O(1). |
+| `Editor` | Acciones reversibles con pilas LIFO | Agrega o elimina atenciones y revierte/reaplica la acción. | Agregar: O(1); eliminar, deshacer o rehacer: O(n) en el peor caso por búsqueda en la lista. |
+| Simulación | Secuencia de eventos | Procesa llegadas y finales de consulta en orden temporal. | O(e), donde `e` es el número de llegadas y finales procesados. |

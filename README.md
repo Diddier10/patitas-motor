@@ -36,6 +36,10 @@ node pruebas/lista.js
 
 `Pila` usa nodos para guardar acciones en tiempo constante. `Editor` envuelve `RegistroClinico` y mantiene pilas separadas para deshacer y rehacer las acciones de agregar o eliminar atenciones.
 
+### MiniReto 8 · Patitas v0.2 integrada
+
+La simulación procesa llegadas y prioridades, registra cada atención terminada mediante `Editor`, muestra los historiales actualizados y corrige un registro equivocado con deshacer. `Recepcion` también informa si se intenta llamar con la sala vacía.
+
 ## Ejecutar
 
 Requiere Node.js. Desde la carpeta del proyecto, ejecuta:
@@ -47,6 +51,7 @@ node pruebas/nodos.js
 node pruebas/cola.js
 node src/simulacion.js
 node pruebas/editor.js
+node pruebas/recepcion.js
 ```
 
 `node src/reporte.js` muestra los historiales de Lola, Toby y Mía. Las otras órdenes ejecutan las pruebas de las listas y del nodo.
@@ -66,4 +71,5 @@ node pruebas/editor.js
 - `pruebas/lista.js`: casos de inserción, búsqueda, recorrido y eliminación de la lista.
 - `pruebas/cola.js`: prueba FIFO, casos vacíos y medición con 100.000 turnos.
 - `pruebas/editor.js`: operaciones de pila y secuencia de deshacer/rehacer.
+- `pruebas/recepcion.js`: prioridades FIFO y validación de sala vacía.
 - `bitacora.md`: diagramas y notas de los mini retos.

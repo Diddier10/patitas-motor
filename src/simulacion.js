@@ -1,4 +1,5 @@
 const Recepcion = require('./Recepcion');
+const Editor = require('./Editor');
 
 const DURACION_CONSULTA = 20;
 
@@ -24,10 +25,50 @@ const llegadas = [
 ].map((turno) => ({ ...turno, horaLlegada: convertirHoraAMinutos(turno.hora) }));
 
 const recepcion = new Recepcion();
+const editor = new Editor();
 const turnosAtendidos = [];
 let indiceLlegada = 0;
 let reloj = 0;
 let horaFinAtencion = null;
+let turnoEnCurso = null;
+let errorCorregido = false;
+
+function registrarAtencionTerminada(turno) {
+  const atencion = {
+    id: `${turno.mascota}-${formatearHora(turno.horaAtencion)}`,
+    fecha: formatearHora(turno.horaAtencion),
+    horaLlegada: turno.hora,
+    horaAtencion: formatearHora(turno.horaAtencion),
+    tipo: turno.tipo,
+    motivo: turno.motivo,
+    esperaMinutos: turno.esperaMinutos,
+  };
+
+  if (!errorCorregido) {
+    const mascotaEquivocada = 'Max';
+    editor.agregar(mascotaEquivocada, atencion);
+    console.log(
+      `\nError de registro: ${atencion.id} se guardó por equivocación en el historial de ${mascotaEquivocada}.`,
+    );
+
+    editor.deshacer();
+    const historialEquivocado = editor.registroClinico.obtenerHistorial(mascotaEquivocada);
+    if (historialEquivocado === null || !historialEquivocado.estaVacia()) {
+      throw new Error('Deshacer no quitó la atención del historial incorrecto.');
+    }
+    console.log('Corrección: se deshizo el registro equivocado y el historial de Max quedó vacío.');
+
+    editor.agregar(turno.mascota, atencion);
+    console.log(`Registro correcto: ${atencion.id} quedó en el historial de ${turno.mascota}.`);
+    errorCorregido = true;
+    return;
+  }
+
+  editor.agregar(turno.mascota, atencion);
+}
+
+console.log('Validación de sala vacía:');
+new Recepcion().llamarSiguiente();
 
 while (
   indiceLlegada < llegadas.length ||
@@ -60,11 +101,12 @@ while (
 
     const turno = recepcion.llamarSiguiente();
     if (turno !== null) {
-      turnosAtendidos.push({
+      turnoEnCurso = {
         ...turno,
         horaAtencion: reloj,
         esperaMinutos: reloj - turno.horaLlegada,
-      });
+      };
+      turnosAtendidos.push(turnoEnCurso);
       horaFinAtencion = reloj + DURACION_CONSULTA;
     }
   }
@@ -90,6 +132,8 @@ while (
   } else {
     // Si una llegada coincide con el fin de la consulta, se registra al volver al ciclo.
     reloj = horaFinAtencion;
+    registrarAtencionTerminada(turnoEnCurso);
+    turnoEnCurso = null;
     horaFinAtencion = null;
   }
 }
@@ -118,3 +162,34 @@ for (const tipo of ['Urgencia', 'General']) {
     `Espera promedio ${tipo.toLowerCase()}: ${promedio.toLocaleString('es-CO', { maximumFractionDigits: 2 })} minutos`,
   );
 }
+
+console.log('\nHistoriales actualizados de las mascotas atendidas');
+const mascotasAtendidas = [];
+for (const turno of turnosAtendidos) {
+  if (!mascotasAtendidas.includes(turno.mascota)) {
+    mascotasAtendidas.push(turno.mascota);
+  }
+}
+
+let atencionesRegistradas = 0;
+for (const mascota of mascotasAtendidas) {
+  const historial = editor.registroClinico.obtenerHistorial(mascota);
+  console.log(`${mascota}:`);
+
+  if (historial === null) {
+    throw new Error(`Falta el historial de ${mascota}.`);
+  }
+
+  historial.recorrer((atencion) => {
+    atencionesRegistradas += 1;
+    console.log(
+      `  ${atencion.horaAtencion} | ${atencion.tipo} | ${atencion.motivo} | llegó ${atencion.horaLlegada} | espera ${atencion.esperaMinutos} min`,
+    );
+  });
+}
+
+if (atencionesRegistradas !== llegadas.length) {
+  throw new Error(`Se esperaban ${llegadas.length} historiales de atención, pero se guardaron ${atencionesRegistradas}.`);
+}
+
+console.log(`Total de atenciones registradas correctamente: ${atencionesRegistradas}`);
