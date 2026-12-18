@@ -1,92 +1,73 @@
-# Patitas Motor
+# Patitas Motor v1.0
 
-Proyecto educativo para construir el motor de historiales clínicos de Patitas con estructuras de datos implementadas desde cero.
+Motor educativo para gestionar historiales clínicos, turnos de recepción y servicios de la clínica veterinaria Patitas. Las estructuras principales se implementan desde cero en JavaScript, usando nodos enlazados.
 
-## Día 1 · Listas enlazadas
+## Requisitos
 
-### MiniReto 1 · El repositorio y el nodo
-
-Se define la clase `Nodo`, que guarda una atención clínica en `dato` y una referencia al nodo siguiente en `siguiente`. La prueba enlaza manualmente tres atenciones de Lola y recorre la cadena con ciclos `while`.
-
-### MiniReto 2 · El historial clínico como lista enlazada
-
-`src/ListaEnlazada.js` implementa inserción al inicio y al final, recorrido con callback y conversión a arreglo.
-
-### MiniReto 3 · Corregir el historial sin romper la cadena
-
-La lista agrega búsqueda por condición, inserción después de un nodo y eliminación del primer dato coincidente. `insertarDespuesDe` devuelve `true` si insertó y `false` si no encontró el nodo; `eliminar` y `buscar` devuelven `null` cuando no hay coincidencia. Los seis casos borde y las otras operaciones se verifican con:
-
-```bash
-node pruebas/lista.js
-```
-
-## MiniReto 4 · Patitas v0.1
-
-`RegistroClinico` guarda una lista enlazada por nombre de mascota. `reporte.js` carga las atenciones digitalizadas, recorre cada historial para mostrar las atenciones y el costo total, y busca la vacunación registrada.
-
-## Día 2 · MiniReto 5: la sala de espera
-
-`Cola` reutiliza `Nodo` para encolar y desencolar turnos en orden FIFO. La prueba incluye cinco turnos, casos de cola vacía y una medición frente a un arreglo con 100.000 turnos.
-
-### MiniReto 6 · Urgencias primero
-
-`Recepcion` mantiene colas separadas para urgencias y consultas generales. `simulacion.js` procesa las llegadas como eventos, prioriza urgencias y calcula el tiempo de espera individual y promedio.
-
-### MiniReto 7 · Deshacer y rehacer
-
-`Pila` usa nodos para guardar acciones en tiempo constante. `Editor` envuelve `RegistroClinico` y mantiene pilas separadas para deshacer y rehacer las acciones de agregar o eliminar atenciones.
-
-### MiniReto 8 · Patitas v0.2 integrada
-
-La simulación procesa llegadas y prioridades, registra cada atención terminada mediante `Editor`, muestra los historiales actualizados y corrige un registro equivocado con deshacer. `Recepcion` también informa si se intenta llamar con la sala vacía.
-
-## Día 3 · MiniReto 9: el catálogo recursivo
-
-`src/catalogo.js` define el catálogo jerárquico y funciones recursivas para contar servicios, listarlos con sangría y calcular la profundidad. La prueba verifica los nueve servicios originales y agrega Oftalmología para confirmar que el conteo y la profundidad cambian automáticamente.
-
-### MiniReto 10 · Búsqueda y paquetes
-
-El catálogo también busca servicios y sus rutas, calcula paquetes con un descuento único del 10 % y filtra servicios por rango de precio. Las pruebas cubren servicios ausentes y categorías vacías.
-
-### MiniReto 11 · Operaciones recursivas sobre listas
-
-`ListaEnlazada` ofrece versiones recursivas de tamaño, costo total y búsqueda, además de impresión en orden inverso. La prueba las compara con las versiones iterativas usando los historiales de Lola, Toby y Mía, y captura el desbordamiento de pila con 100.000 nodos.
+- Node.js instalado. No se requieren dependencias externas.
 
 ## Ejecutar
 
-Requiere Node.js. Desde la carpeta del proyecto, ejecuta:
+Desde la raíz del repositorio:
 
 ```bash
-node src/reporte.js
-node pruebas/catalogo.js
-node pruebas/lista-recursiva.js
-node pruebas/lista.js
-node pruebas/nodos.js
-node pruebas/cola.js
-node src/simulacion.js
-node pruebas/editor.js
-node pruebas/recepcion.js
+node demo.js
+node pruebas/todo.js
 ```
 
-`node src/reporte.js` muestra los historiales de Lola, Toby y Mía. Las otras órdenes ejecutan las pruebas de las listas y del nodo.
+La demostración presenta el catálogo, la simulación de recepción con prioridad para urgencias, la corrección con deshacer/rehacer, los historiales finales y una búsqueda con ruta y precio de paquete. Las pruebas imprimen `OK` o `FALLA` para cada grupo.
 
-## Estructura
+También se pueden ejecutar pruebas por tema, por ejemplo `node pruebas/lista.js`, `node pruebas/cola.js`, `node pruebas/editor.js` y `node pruebas/lista-recursiva.js`.
 
-- `src/Nodo.js`: clase que representa un nodo.
-- `src/ListaEnlazada.js`: lista enlazada con inserción, búsqueda, eliminación y operaciones recursivas.
-- `src/Cola.js`: cola FIFO enlazada, basada en `Nodo`.
-- `src/Recepcion.js`: dos colas de recepción con prioridad para urgencias.
-- `src/simulacion.js`: simulación de llegadas, atención y tiempos de espera.
-- `src/Pila.js`: pila LIFO enlazada basada en `Nodo`.
-- `src/Editor.js`: acciones reversibles sobre `RegistroClinico`.
-- `src/RegistroClinico.js`: registro que compone una lista enlazada por mascota.
-- `src/reporte.js`: carga los datos digitalizados y presenta los historiales.
-- `pruebas/nodos.js`: creación, enlace y recorrido manual de atenciones.
-- `pruebas/lista.js`: casos de inserción, búsqueda, recorrido y eliminación de la lista.
-- `pruebas/cola.js`: prueba FIFO, casos vacíos y medición con 100.000 turnos.
-- `pruebas/editor.js`: operaciones de pila y secuencia de deshacer/rehacer.
-- `pruebas/recepcion.js`: prioridades FIFO y validación de sala vacía.
-- `src/catalogo.js`: catálogo jerárquico con funciones recursivas de conteo, listado, profundidad, búsqueda, rutas, paquetes y rangos.
-- `pruebas/catalogo.js`: verifica las funciones del catálogo, servicios ausentes, categorías vacías y un cambio dinámico en su estructura.
-- `pruebas/lista-recursiva.js`: compara operaciones recursivas/iterativas y reproduce el límite de pila.
-- `bitacora.md`: diagramas y notas de los mini retos.
+## Organización del proyecto
+
+```text
+demo.js
+src/
+  estructuras/  Nodo, ListaEnlazada, Cola, Pila
+  dominio/      RegistroClinico, Recepcion, Editor, catálogo,
+                reporte y simulación
+pruebas/        pruebas temáticas y pruebas/todo.js
+bitacora.md     diagramas, trazas, complejidades y decisiones
+```
+
+## Estructuras
+
+- **Nodo:** contiene un dato y la referencia al siguiente nodo.
+- **ListaEnlazada:** conserva cabeza, cola y tamaño; representa el historial cronológico de una mascota.
+- **Cola:** nodos unidos con referencias al frente y al final; mantiene el orden FIFO de llegadas.
+- **Pila:** enlaza nodos desde el tope; mantiene el orden LIFO para acciones reversibles.
+- **Map en RegistroClinico:** asocia cada nombre de mascota con su lista enlazada.
+- **Dos colas en Recepcion:** una para urgencias y otra para turnos generales; las urgencias pendientes tienen prioridad y cada fila conserva FIFO.
+- **Dos pilas en Editor:** registran acciones para deshacer y rehacer. Una acción nueva borra la pila de rehacer.
+- **Catálogo recursivo:** representa categorías anidadas y permite contar, listar, buscar, construir rutas y calcular paquetes.
+
+## Complejidades principales
+
+Sea `n` el número de nodos de una lista, cola o pila, y `h` la altura del catálogo. Las complejidades de catálogo consideran todos sus servicios y categorías (`s` y `c`).
+
+| Estructura / operación | Tiempo | Memoria adicional | Nota |
+| --- | --- | --- | --- |
+| Nodo: crear | O(1) | O(1) | Una instancia. |
+| Lista: agregar al inicio / final | O(1) | O(1) | La lista conserva cabeza y cola. |
+| Lista: buscar / eliminar / insertar después | O(n) | O(1) | Puede recorrer hasta el final. |
+| Lista: recorrer / costo total | O(n) | O(1) | Recorrido iterativo. |
+| Lista: obtener tamaño | O(1) | O(1) | Lee el contador mantenido. |
+| Lista: tamaño, costo y búsqueda recursivos | O(n) | O(n) | Un marco pendiente por nodo. |
+| Lista: imprimir al revés recursivamente | O(n) | O(n) | La pila de llamadas conserva el orden de regreso. |
+| Cola: encolar / desencolar / ver frente | O(1) | O(1) | Operaciones con frente y final. |
+| Pila: apilar / desapilar / ver tope | O(1) | O(1) | Operaciones en el tope. |
+| Registro: obtener historial por clave | O(1) promedio | O(1) | `Map`; registrar además agrega al final O(1). |
+| Recepción: registrar llegada / llamar siguiente | O(1) | O(1) | Cola de su tipo; prioridad fija entre colas. |
+| Editor: agregar | O(1) | O(1) | Agrega el dato al historial y registra la acción. |
+| Editor: deshacer / rehacer | O(n) peor caso | O(1) auxiliar | Un agregado revertido o una eliminación repetida puede buscar en la lista. |
+| Catálogo: contar / listar / buscar / sumar paquete | O(c + s) | O(h) | Recorrido recursivo de categorías y servicios; buscar retorna temprano. |
+| Catálogo: servicios en rango | O(c + s) | O(h + r) | `r` es la cantidad de servicios devueltos. |
+
+## Versiones
+
+- **v0.1:** historiales con listas enlazadas y reportes.
+- **v0.2:** recepción prioritaria, pila para deshacer/rehacer y simulación.
+- **v1.0:** catálogo recursivo, operaciones recursivas de lista y demostración integrada.
+
+La bitácora registra el proceso de los 12 MiniRetos, sus dibujos previos, pruebas manuales, trazas y decisiones de diseño.

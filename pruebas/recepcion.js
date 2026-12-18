@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict');
-const Recepcion = require('../src/Recepcion');
+const Recepcion = require('../src/dominio/Recepcion');
 
 const recepcion = new Recepcion();
 const mensajes = [];

@@ -1,4 +1,4 @@
-const Nodo = require('../src/Nodo');
+const Nodo = require('../src/estructuras/Nodo');
 
 const atencionVacunacion = { fecha: '02/02', motivo: 'Vacunación', veterinario: 'Dra. Ríos', costo: 85000 };
 const atencionControl = { fecha: '15/03', motivo: 'Control de peso', veterinario: 'Dr. Gómez', costo: 40000 };

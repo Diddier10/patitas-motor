@@ -528,3 +528,35 @@ Sea `n` el número de nodos. Se compara `tamanioRecursivo` con `obtenerTamanio`,
 | Imprimir al revés | `imprimirAlReves()` recursiva para historiales cortos | Resuelve el ejercicio sin estructura auxiliar explícita; para historiales grandes conviene una variante iterativa con arreglo o pila explícitos para evitar `RangeError`. |
 
 `pruebas/lista-recursiva.js` compara las versiones con los historiales de Lola, Toby y Mía, e incluye el caso límite de 100.000 nodos.
+
+## Cierre del producto · MiniReto 12 · Patitas v1.0
+
+### Resumen de los 12 MiniRetos
+
+| MiniReto | Resultado incorporado | Estructura o decisión |
+| --- | --- | --- |
+| 1. El repositorio y el nodo | Proyecto inicial, clase `Nodo` y recorrido manual de las atenciones de Lola. | Nodo con `dato` y referencia `siguiente`. |
+| 2. El historial clínico como lista enlazada | Inserción al inicio/final, recorrido y tamaño. | Lista simplemente enlazada con cabeza y cola para agregar en O(1). |
+| 3. Corregir el historial sin romper la cadena | Búsqueda, inserción posterior y eliminación con casos borde. | Recorrido con anterior/actual, conservando la cadena y la cola. |
+| 4. Patitas v0.1: historiales completos | Registro por mascota, reportes, vacunación y comparación con arreglo. | `Map` indexa historiales; cada valor es una lista enlazada. |
+| 5. La sala de espera: una cola de turnos | Encolar, desencolar, frente y comparación con `Array.shift`. | Cola de nodos FIFO con frente y final. |
+| 6. Urgencias primero | Simulación por eventos, prioridad y esperas. | Dos colas FIFO separadas por tipo; urgencias se consultan primero. |
+| 7. Deshacer y rehacer: la pila | Pila LIFO y acciones reversibles con la secuencia requerida. | Pila enlazada y dos pilas para historial de acciones. |
+| 8. Patitas v0.2: recepción completa | Turnos, historiales, corrección de registro y reporte integrados. | Composición de recepción, editor, registro, colas, pilas y listas. |
+| 9. Catálogo de servicios anidado | Conteo, listado jerárquico y profundidad recursiva. | Árbol de categorías con recursión por subcategorías. |
+| 10. Buscar y calcular paquetes | Búsqueda, ruta, rango y precio de paquete con descuento único. | Recursión con retorno temprano; suma completa antes del descuento. |
+| 11. El historial, de forma recursiva | Tamaño, costo, búsqueda e impresión inversa recursivos; prueba de límite. | Se conservan versiones iterativas oficiales para operar historiales grandes con memoria constante. |
+| 12. Patitas v1.0: lanzamiento | Demostración única, pruebas integradas, documentación y organización final. | Módulos separados en `estructuras/` y `dominio/`; `demo.js` compone el producto. |
+
+### Selección de estructuras para los problemas
+
+- **Historial clínico:** lista enlazada simple porque permite agregar al final en O(1), insertar/eliminar enlazando nodos y recorrer atenciones en orden. Se mantiene un contador para consultar tamaño en O(1).
+- **Índice de mascotas:** `Map` porque relaciona directamente el nombre con su historial, con acceso promedio O(1).
+- **Sala de espera:** dos colas FIFO basadas en nodos, de modo que cada llegada conserva su orden y la política de urgencias se aplica comprobando primero esa cola.
+- **Deshacer y rehacer:** dos pilas LIFO; la acción más reciente se revierte primero y cualquier acción nueva invalida la pila de rehacer.
+- **Catálogo:** objetos anidados y recursión, ya que cada subcategoría tiene la misma forma que la categoría que la contiene y no se conoce de antemano la profundidad.
+- **Demostración y pruebas:** módulos pequeños con `require`, una demostración reproducible y aserciones manuales que informan `OK` o `FALLA`.
+
+### Verificación de lanzamiento
+
+Desde la raíz se ejecutan `node demo.js` y `node pruebas/todo.js`. Las pruebas agrupadas por MiniReto siguen disponibles dentro de `pruebas/`. La versión final se organiza en `src/estructuras/` y `src/dominio/`; no requiere paquetes externos.

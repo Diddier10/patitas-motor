@@ -8,7 +8,7 @@ const {
   rutaDeServicio,
   precioPaquete,
   serviciosEnRango,
-} = require('../src/catalogo');
+} = require('../src/dominio/catalogo');
 
 function obtenerLineasCatalogo() {
   const lineas = [];

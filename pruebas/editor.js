@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
-const Editor = require('../src/Editor');
-const Pila = require('../src/Pila');
+const Editor = require('../src/dominio/Editor');
+const Pila = require('../src/estructuras/Pila');
 
 function contenidosPila(pila) {
   const datos = [];

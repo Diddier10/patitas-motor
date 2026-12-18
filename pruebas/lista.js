@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict');
-const ListaEnlazada = require('../src/ListaEnlazada');
+const ListaEnlazada = require('../src/estructuras/ListaEnlazada');
 
 function verificarLista(lista, valoresEsperados, nombreCaso) {
   assert.equal(lista.obtenerTamanio(), valoresEsperados.length, `${nombreCaso}: tamanio`);
