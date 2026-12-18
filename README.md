@@ -28,6 +28,10 @@ node pruebas/lista.js
 
 `Cola` reutiliza `Nodo` para encolar y desencolar turnos en orden FIFO. La prueba incluye cinco turnos, casos de cola vacía y una medición frente a un arreglo con 100.000 turnos.
 
+### MiniReto 6 · Urgencias primero
+
+`Recepcion` mantiene colas separadas para urgencias y consultas generales. `simulacion.js` procesa las llegadas como eventos, prioriza urgencias y calcula el tiempo de espera individual y promedio.
+
 ## Ejecutar
 
 Requiere Node.js. Desde la carpeta del proyecto, ejecuta:
@@ -37,6 +41,7 @@ node src/reporte.js
 node pruebas/lista.js
 node pruebas/nodos.js
 node pruebas/cola.js
+node src/simulacion.js
 ```
 
 `node src/reporte.js` muestra los historiales de Lola, Toby y Mía. Las otras órdenes ejecutan las pruebas de las listas y del nodo.
@@ -46,6 +51,8 @@ node pruebas/cola.js
 - `src/Nodo.js`: clase que representa un nodo.
 - `src/ListaEnlazada.js`: lista enlazada con referencias a cabeza y cola.
 - `src/Cola.js`: cola FIFO enlazada, basada en `Nodo`.
+- `src/Recepcion.js`: dos colas de recepción con prioridad para urgencias.
+- `src/simulacion.js`: simulación de llegadas, atención y tiempos de espera.
 - `src/RegistroClinico.js`: registro que compone una lista enlazada por mascota.
 - `src/reporte.js`: carga los datos digitalizados y presenta los historiales.
 - `pruebas/nodos.js`: creación, enlace y recorrido manual de atenciones.

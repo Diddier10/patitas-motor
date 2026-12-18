@@ -254,3 +254,57 @@ La prueba usa `console.time` por separado para encolar y desencolar los mismos 1
 | Arreglo con `push` / `shift` | 4.817 ms | 10.871 s |
 
 Los tiempos cambian según el equipo y la carga del sistema; esta ejecución ilustra la diferencia de costo del `shift()`. En esta medición el arreglo agregó los datos rápidamente con `push`, pero retirar cada elemento del frente fue mucho más lento, porque va desplazando los restantes. La cola enlazada agregó y retiró cada turno con operaciones O(1).
+
+## MiniReto 6 · Urgencias primero
+
+### Cálculo manual antes de programar
+
+Cada consulta ocupa el consultorio durante 20 minutos. Si una llegada coincide con el momento en que queda libre, se registra primero y luego se elige el siguiente turno.
+
+| Hora | Evento y decisión |
+| --- | --- |
+| 08:00 | Llega Toby (general) y comienza de inmediato; termina a las 08:20. |
+| 08:05 | Llega Max (general); espera. |
+| 08:10 | Llega Luna (urgencia); espera en la cola prioritaria. |
+| 08:20 | Llega Simón (general). Se registra antes de llamar; comienza Luna, termina a las 08:40. |
+| 08:25 | Llega Kira (urgencia); espera detrás de Luna. |
+| 08:40 | Llega Nala (general). Se registra antes de llamar; comienza Kira, termina a las 09:00. |
+| 09:00 | Llega Rocky (urgencia). Se registra antes de llamar; comienza Rocky, termina a las 09:20. |
+| 09:20 | No quedan urgencias; comienza Max, termina a las 09:40. |
+| 09:40 | Comienza Simón, termina a las 10:00. |
+| 10:00 | Comienza Nala, termina a las 10:20. |
+
+### Orden y espera calculados a mano
+
+| Orden | Mascota | Tipo | Llegada | Inicio de atención | Espera |
+| ---: | --- | --- | --- | --- | ---: |
+| 1 | Toby | General | 08:00 | 08:00 | 0 min |
+| 2 | Luna | Urgencia | 08:10 | 08:20 | 10 min |
+| 3 | Kira | Urgencia | 08:25 | 08:40 | 15 min |
+| 4 | Rocky | Urgencia | 09:00 | 09:00 | 0 min |
+| 5 | Max | General | 08:05 | 09:20 | 75 min |
+| 6 | Simón | General | 08:20 | 09:40 | 80 min |
+| 7 | Nala | General | 08:40 | 10:00 | 80 min |
+
+Espera promedio de urgencias: `(10 + 15 + 0) / 3 = 8,33 minutos`. Espera promedio de consultas generales: `(0 + 75 + 80 + 80) / 4 = 58,75 minutos`.
+
+### Traza de las dos colas durante la simulación
+
+Los turnos se muestran desde el frente hacia el final. Cuando una llegada coincide con el fin de una consulta, primero se encola y luego se llama al siguiente:
+
+| Hora | Urgencias después de registrar | Generales después de registrar | Turno llamado |
+| --- | --- | --- | --- |
+| 08:00 | `[]` | `[]` | Toby; llega y comienza de inmediato. |
+| 08:05 | `[]` | `[Max]` | Toby sigue en consulta. |
+| 08:10 | `[Luna]` | `[Max]` | Toby sigue en consulta. |
+| 08:20 | `[Luna]` | `[Max, Simón]` | Luna; las generales esperan. |
+| 08:25 | `[Kira]` | `[Max, Simón]` | Luna sigue en consulta. |
+| 08:40 | `[Kira]` | `[Max, Simón, Nala]` | Kira; las generales esperan. |
+| 09:00 | `[Rocky]` | `[Max, Simón, Nala]` | Rocky; las generales esperan. |
+| 09:20 | `[]` | `[Max, Simón, Nala]` | Max; ya no hay urgencias. |
+| 09:40 | `[]` | `[Simón, Nala]` | Simón. |
+| 10:00 | `[]` | `[Nala]` | Nala. |
+
+### Comparación con el programa
+
+El reporte de `node src/simulacion.js` coincide con el orden, las horas de inicio y las esperas del cálculo manual: Toby, Luna, Kira, Rocky, Max, Simón y Nala; promedios de **8,33 minutos** para urgencias y **58,75 minutos** para generales. No se observó discrepancia que requiriera corrección.
