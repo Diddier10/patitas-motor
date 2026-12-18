@@ -421,3 +421,61 @@ Sea `C` la cantidad de categorías, `S` la cantidad de servicios y `H` la altura
 | `contarServicios` | O(C), porque consulta la longitud de servicios en cada categoría y visita cada categoría una vez. | O(H) |
 | `listarCatalogo` | O(C + S), porque visita las categorías y muestra cada servicio. | O(H) |
 | `profundidad` | O(C), porque visita cada categoría una vez. | O(H) |
+
+## MiniReto 10 · Buscar servicios y calcular paquetes
+
+### Diseño recursivo
+
+#### `buscarServicio(categoria, nombre)`
+
+- **Caso base:** si un servicio local coincide, devolverlo de inmediato; si no quedan servicios ni subcategorías, devolver `null`.
+- **Reducción:** revisar las subcategorías una por una llamando recursivamente a la misma función.
+- **Combinación:** devolver en seguida el primer resultado distinto de `null`; si ninguna rama lo encuentra, devolver `null`.
+
+#### `rutaDeServicio(categoria, nombre)`
+
+- **Caso base:** si el nombre coincide con un servicio local, devolver la ruta actual más el nombre del servicio; si se agotan las ramas, devolver `null`.
+- **Reducción:** bajar a cada subcategoría y añadir su nombre a la ruta acumulada.
+- **Combinación:** retornar la primera ruta encontrada, o `null` cuando ninguna rama contiene el servicio.
+
+#### `sumarPrecios(categoria)` y `precioPaquete(categoria)`
+
+- **Caso base:** una categoría sin subcategorías devuelve la suma de sus precios locales (cero si está vacía).
+- **Reducción:** sumar recursivamente el subtotal de cada subcategoría.
+- **Combinación:** `sumarPrecios` agrega los precios locales y los subtotales hijos. Después, `precioPaquete` multiplica el total combinado por `0,9` una sola vez.
+
+#### `serviciosEnRango(categoria, min, max)`
+
+- **Caso base:** una categoría sin subcategorías solo aporta sus servicios locales dentro del rango inclusivo.
+- **Reducción:** visitar recursivamente cada subcategoría.
+- **Combinación:** agregar a un mismo resultado los servicios locales que cumplen y los de todas las ramas hijas.
+
+### Trazas de llamadas
+
+| Función y entrada | Descenso de la pila | Resultado al regresar |
+| --- | --- | --- |
+| `buscarServicio(Patitas, 'Gata')` | Patitas → Cirugías → Esterilización | Esterilización encuentra Gata y devuelve el objeto; la búsqueda termina sin visitar Limpieza dental ni Vacunas. |
+| `rutaDeServicio(Patitas, 'Gata')` | Patitas → Cirugías → Esterilización | Gata coincide; cada nivel conserva su nombre y devuelve `['Patitas', 'Cirugías', 'Esterilización', 'Gata']`. |
+| `sumarPrecios(Cirugías)` | Cirugías → Esterilización; luego Cirugías → Limpieza dental | Esterilización devuelve `$630.000`; Limpieza dental devuelve `$150.000`; Cirugías combina ambos y devuelve `$780.000`. |
+| `agregarServiciosEnRango(Patitas, 80000, 150000)` | Patitas visita Consultas, Cirugías y Vacunas, descendiendo por cada subcategoría | Combina Consulta a domicilio, Dermatología, Cardiología, Con anestesia y Triple felina en un solo arreglo. |
+
+### Complejidad de estas búsquedas y cálculos
+
+Sea `C` el número de categorías, `S` el número de servicios y `H` la altura máxima:
+
+| Función | Tiempo en el peor caso | Memoria auxiliar |
+| --- | --- | --- |
+| `buscarServicio` | O(C + S); termina antes si encuentra una coincidencia. | O(H) para las llamadas. |
+| `rutaDeServicio` | O(C × H) por las copias de ruta construidas durante la búsqueda. | O(H²) en las rutas temporales más la pila de llamadas. |
+| `sumarPrecios` / `precioPaquete` | O(C + S) | O(H) para las llamadas. |
+| `serviciosEnRango` | O(C + S) | O(H) para las llamadas y O(R) para los `R` resultados. |
+
+### Error común: descontar en cada llamada
+
+El paquete de Cirugías suma **$780.000** antes del descuento: Esterilización cuesta `$280.000 + $350.000 = $630.000` y Limpieza dental cuesta `$150.000`. El cálculo correcto aplica el 10 % al total combinado una sola vez: `$780.000 × 0,9 = $702.000`.
+
+Si cada llamada recursiva aplica su propio descuento, Esterilización devuelve `$630.000 × 0,9 = $567.000`, Limpieza dental devuelve `$150.000 × 0,9 = $135.000`, y Cirugías vuelve a descontar el subtotal: `($567.000 + $135.000) × 0,9 = $631.800`. El resultado es incorrecto porque se descuentan varias veces los mismos precios al regresar por las ramas.
+
+### Verificaciones
+
+`rutaDeServicio(catalogo, 'Gata')` devuelve `Patitas → Cirugías → Esterilización → Gata`; una búsqueda de `Peluquería` devuelve `null`. El rango `$80.000–$150.000` incluye cinco servicios. Las pruebas también comprueban categorías vacías y el paquete de Cirugías de **$702.000**.

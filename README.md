@@ -44,6 +44,10 @@ La simulación procesa llegadas y prioridades, registra cada atención terminada
 
 `src/catalogo.js` define el catálogo jerárquico y funciones recursivas para contar servicios, listarlos con sangría y calcular la profundidad. La prueba verifica los nueve servicios originales y agrega Oftalmología para confirmar que el conteo y la profundidad cambian automáticamente.
 
+### MiniReto 10 · Búsqueda y paquetes
+
+El catálogo también busca servicios y sus rutas, calcula paquetes con un descuento único del 10 % y filtra servicios por rango de precio. Las pruebas cubren servicios ausentes y categorías vacías.
+
 ## Ejecutar
 
 Requiere Node.js. Desde la carpeta del proyecto, ejecuta:
@@ -77,6 +81,6 @@ node pruebas/recepcion.js
 - `pruebas/cola.js`: prueba FIFO, casos vacíos y medición con 100.000 turnos.
 - `pruebas/editor.js`: operaciones de pila y secuencia de deshacer/rehacer.
 - `pruebas/recepcion.js`: prioridades FIFO y validación de sala vacía.
-- `src/catalogo.js`: catálogo jerárquico con funciones recursivas para contar, listar y calcular profundidad.
-- `pruebas/catalogo.js`: verifica el catálogo original y un cambio dinámico en su estructura.
+- `src/catalogo.js`: catálogo jerárquico con funciones recursivas de conteo, listado, profundidad, búsqueda, rutas, paquetes y rangos.
+- `pruebas/catalogo.js`: verifica las funciones del catálogo, servicios ausentes, categorías vacías y un cambio dinámico en su estructura.
 - `bitacora.md`: diagramas y notas de los mini retos.
