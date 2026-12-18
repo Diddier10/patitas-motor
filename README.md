@@ -24,6 +24,10 @@ node pruebas/lista.js
 
 `RegistroClinico` guarda una lista enlazada por nombre de mascota. `reporte.js` carga las atenciones digitalizadas, recorre cada historial para mostrar las atenciones y el costo total, y busca la vacunación registrada.
 
+## Día 2 · MiniReto 5: la sala de espera
+
+`Cola` reutiliza `Nodo` para encolar y desencolar turnos en orden FIFO. La prueba incluye cinco turnos, casos de cola vacía y una medición frente a un arreglo con 100.000 turnos.
+
 ## Ejecutar
 
 Requiere Node.js. Desde la carpeta del proyecto, ejecuta:
@@ -32,6 +36,7 @@ Requiere Node.js. Desde la carpeta del proyecto, ejecuta:
 node src/reporte.js
 node pruebas/lista.js
 node pruebas/nodos.js
+node pruebas/cola.js
 ```
 
 `node src/reporte.js` muestra los historiales de Lola, Toby y Mía. Las otras órdenes ejecutan las pruebas de las listas y del nodo.
@@ -40,8 +45,10 @@ node pruebas/nodos.js
 
 - `src/Nodo.js`: clase que representa un nodo.
 - `src/ListaEnlazada.js`: lista enlazada con referencias a cabeza y cola.
+- `src/Cola.js`: cola FIFO enlazada, basada en `Nodo`.
 - `src/RegistroClinico.js`: registro que compone una lista enlazada por mascota.
 - `src/reporte.js`: carga los datos digitalizados y presenta los historiales.
 - `pruebas/nodos.js`: creación, enlace y recorrido manual de atenciones.
 - `pruebas/lista.js`: casos de inserción, búsqueda, recorrido y eliminación de la lista.
+- `pruebas/cola.js`: prueba FIFO, casos vacíos y medición con 100.000 turnos.
 - `bitacora.md`: diagramas y notas de los mini retos.

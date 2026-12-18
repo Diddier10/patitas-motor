@@ -209,3 +209,48 @@ El costo amortizado del arreglo al agregar al final contempla que, en ocasiones,
 ### Registro y reporte
 
 `RegistroClinico` usa un `Map` cuya clave es el nombre de la mascota y cuyo valor es su `ListaEnlazada`. El reporte recorre cada lista para imprimir las atenciones y acumular el total. Usa `buscar` para localizar la vacunación; en los datos de esta entrega hay una sola vacunación registrada por mascota, por lo que esa búsqueda coincide con la última registrada. Mía aparece con **sin registro** de vacunación.
+
+## Día 2 · MiniReto 5: la sala de espera
+
+### Antes de programar: estado de la cola
+
+Después de encolar a Lola, Toby y Mía en ese orden, y desencolar una vez (Lola), el estado queda así:
+
+```text
+frente ──▶ [Toby] ──▶ [Mía | null]
+                         ▲
+                         │
+                        final
+tamanio = 2
+```
+
+Cuando la cola queda vacía, ambas referencias vuelven a `null`:
+
+```text
+frente = null
+final = null
+tamanio = 0
+```
+
+### Complejidad esperada
+
+| Operación | Cola enlazada | Arreglo (`push` / `shift`) |
+| --- | --- | --- |
+| Encolar | O(1) | O(1) amortizado con `push` |
+| Desencolar | O(1) | O(n) con `shift` |
+| Ver frente | O(1) | O(1) en el índice 0 |
+| Consultar si está vacía | O(1) | O(1) consultando `length` |
+| Consultar tamaño | O(1) | O(1) consultando `length` |
+
+La cola enlazada cambia sus referencias `frente` y `final` sin mover los otros turnos. `shift()` entrega el primer elemento del arreglo, pero debe desplazar los elementos restantes para ocupar el índice cero.
+
+### Medición de 100.000 turnos
+
+La prueba usa `console.time` por separado para encolar y desencolar los mismos 100.000 objetos. En esta ejecución, los tiempos observados fueron:
+
+| Implementación | Encolar | Desencolar |
+| --- | ---: | ---: |
+| Cola enlazada | 5.659 ms | 2.12 ms |
+| Arreglo con `push` / `shift` | 4.817 ms | 10.871 s |
+
+Los tiempos cambian según el equipo y la carga del sistema; esta ejecución ilustra la diferencia de costo del `shift()`. En esta medición el arreglo agregó los datos rápidamente con `push`, pero retirar cada elemento del frente fue mucho más lento, porque va desplazando los restantes. La cola enlazada agregó y retiró cada turno con operaciones O(1).
