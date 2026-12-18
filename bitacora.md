@@ -374,3 +374,50 @@ La atención queda guardada cuando termina cada consulta. Al final se comprueba 
 | `Pila` | LIFO | Guarda acciones pendientes de deshacer y rehacer. | Apilar, desapilar, consultar tope y vaciar: O(1). |
 | `Editor` | Acciones reversibles con pilas LIFO | Agrega o elimina atenciones y revierte/reaplica la acción. | Agregar: O(1); eliminar, deshacer o rehacer: O(n) en el peor caso por búsqueda en la lista. |
 | Simulación | Secuencia de eventos | Procesa llegadas y finales de consulta en orden temporal. | O(e), donde `e` es el número de llegadas y finales procesados. |
+
+## Día 3 · MiniReto 9: el catálogo recursivo
+
+### Diseño antes de programar
+
+#### `contarServicios(categoria)`
+
+- **Caso base:** si no hay subcategorías, devolver la cantidad de servicios locales.
+- **Reducción:** resolver `contarServicios` para cada subcategoría hija, que tiene menos niveles debajo.
+- **Combinación:** sumar los servicios locales y los resultados de todas las hijas.
+
+#### `listarCatalogo(categoria, nivel)`
+
+- **Caso base:** si la lista de subcategorías está vacía, no hay más llamadas recursivas; ya se imprimieron la categoría y sus servicios.
+- **Reducción:** llamar la función para cada subcategoría con `nivel + 1`.
+- **Combinación:** imprimir primero la categoría actual y sus servicios, con sangría basada en `nivel`, y luego las hijas.
+
+#### `profundidad(categoria)`
+
+- **Caso base:** una categoría sin subcategorías tiene profundidad 1.
+- **Reducción:** calcular la profundidad de cada subcategoría.
+- **Combinación:** tomar la profundidad máxima de las hijas y sumar 1 por la categoría actual.
+
+### Traza de llamadas: `contarServicios(Cirugías)`
+
+En la versión original, Cirugías no tiene servicios locales. Sus hijas son Esterilización (dos servicios) y Limpieza dental (un servicio). La pila se expande hacia las hijas y luego combina los resultados al regresar:
+
+| Orden | Llamada o retorno | Servicios locales | Resultado |
+| ---: | --- | ---: | ---: |
+| 1 | Llamar `contarServicios(Cirugías)` | 0 | Espera a sus dos hijas. |
+| 2 | Llamar `contarServicios(Esterilización)` | 2 | Caso base: devuelve 2. |
+| 3 | Llamar `contarServicios(Limpieza dental)` | 1 | Caso base: devuelve 1. |
+| 4 | Retornar de `contarServicios(Cirugías)` | 0 | Combina `0 + 2 + 1` y devuelve 3. |
+
+### Catálogo y crecimiento
+
+El catálogo original contiene **9 servicios** y su profundidad es **3** niveles (Patitas → Consultas → Especializada es la rama más profunda). La prueba añade en memoria una subcategoría Oftalmología dentro de Especializada, con un servicio de ejemplo de **$120.000**. Entonces el conteo debe pasar a **10** y la profundidad a **4**; las funciones recorren el nuevo nodo sin cambios en el código recursivo.
+
+### Costo y uso de memoria
+
+Sea `C` la cantidad de categorías, `S` la cantidad de servicios y `H` la altura máxima del árbol:
+
+| Función | Tiempo | Pila recursiva |
+| --- | --- | --- |
+| `contarServicios` | O(C), porque consulta la longitud de servicios en cada categoría y visita cada categoría una vez. | O(H) |
+| `listarCatalogo` | O(C + S), porque visita las categorías y muestra cada servicio. | O(H) |
+| `profundidad` | O(C), porque visita cada categoría una vez. | O(H) |
