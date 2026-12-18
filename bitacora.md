@@ -189,3 +189,23 @@ Después: cabeza ──▶ [A] ──▶ [B | null]
 | `eliminar(condicion)` | O(n) | Recorre para hallar el nodo y conservar su referencia anterior; ajustar enlaces cuesta O(1). |
 
 Eliminar la cola de una lista simplemente enlazada requiere recorrerla porque cada nodo solo conoce al siguiente. Para actualizar `cola`, primero hay que encontrar el nodo cuyo `siguiente` apunta a la cola actual; no existe un enlace directo hacia el nodo anterior.
+
+## MiniReto 4 · Patitas v0.1
+
+### Lista enlazada frente a arreglo
+
+La comparación considera una lista simplemente enlazada que conserva referencias a `cabeza` y `cola`, y un arreglo dinámico de JavaScript. Para buscar, se compara una atención por su contenido; para eliminar, se elimina la primera atención.
+
+| Operación | Lista enlazada | Arreglo | Motivo |
+| --- | --- | --- | --- |
+| Agregar al final | O(1) | O(1) amortizado | La lista enlaza desde `cola`; el arreglo puede necesitar ampliar su espacio ocasionalmente. |
+| Agregar al inicio | O(1) | O(n) | La lista mueve `cabeza`; el arreglo desplaza sus elementos. |
+| Acceder a la atención número k | O(n) | O(1) | La lista avanza nodo por nodo; el arreglo calcula la posición directamente. |
+| Buscar una atención | O(n) | O(n) | Ambas revisan elementos hasta encontrar una coincidencia. |
+| Eliminar la primera atención | O(1) | O(n) | La lista mueve `cabeza`; el arreglo desplaza los elementos restantes. |
+
+El costo amortizado del arreglo al agregar al final contempla que, en ocasiones, debe reservar más espacio y copiar sus elementos; esas ampliaciones no ocurren en cada inserción. En la lista, cada atención necesita guardar también la referencia al siguiente nodo.
+
+### Registro y reporte
+
+`RegistroClinico` usa un `Map` cuya clave es el nombre de la mascota y cuyo valor es su `ListaEnlazada`. El reporte recorre cada lista para imprimir las atenciones y acumular el total. Usa `buscar` para localizar la vacunación; en los datos de esta entrega hay una sola vacunación registrada por mascota, por lo que esa búsqueda coincide con la última registrada. Mía aparece con **sin registro** de vacunación.
