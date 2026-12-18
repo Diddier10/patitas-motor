@@ -32,6 +32,10 @@ node pruebas/lista.js
 
 `Recepcion` mantiene colas separadas para urgencias y consultas generales. `simulacion.js` procesa las llegadas como eventos, prioriza urgencias y calcula el tiempo de espera individual y promedio.
 
+### MiniReto 7 · Deshacer y rehacer
+
+`Pila` usa nodos para guardar acciones en tiempo constante. `Editor` envuelve `RegistroClinico` y mantiene pilas separadas para deshacer y rehacer las acciones de agregar o eliminar atenciones.
+
 ## Ejecutar
 
 Requiere Node.js. Desde la carpeta del proyecto, ejecuta:
@@ -42,6 +46,7 @@ node pruebas/lista.js
 node pruebas/nodos.js
 node pruebas/cola.js
 node src/simulacion.js
+node pruebas/editor.js
 ```
 
 `node src/reporte.js` muestra los historiales de Lola, Toby y Mía. Las otras órdenes ejecutan las pruebas de las listas y del nodo.
@@ -53,9 +58,12 @@ node src/simulacion.js
 - `src/Cola.js`: cola FIFO enlazada, basada en `Nodo`.
 - `src/Recepcion.js`: dos colas de recepción con prioridad para urgencias.
 - `src/simulacion.js`: simulación de llegadas, atención y tiempos de espera.
+- `src/Pila.js`: pila LIFO enlazada basada en `Nodo`.
+- `src/Editor.js`: acciones reversibles sobre `RegistroClinico`.
 - `src/RegistroClinico.js`: registro que compone una lista enlazada por mascota.
 - `src/reporte.js`: carga los datos digitalizados y presenta los historiales.
 - `pruebas/nodos.js`: creación, enlace y recorrido manual de atenciones.
 - `pruebas/lista.js`: casos de inserción, búsqueda, recorrido y eliminación de la lista.
 - `pruebas/cola.js`: prueba FIFO, casos vacíos y medición con 100.000 turnos.
+- `pruebas/editor.js`: operaciones de pila y secuencia de deshacer/rehacer.
 - `bitacora.md`: diagramas y notas de los mini retos.

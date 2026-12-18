@@ -308,3 +308,41 @@ Los turnos se muestran desde el frente hacia el final. Cuando una llegada coinci
 ### Comparación con el programa
 
 El reporte de `node src/simulacion.js` coincide con el orden, las horas de inicio y las esperas del cálculo manual: Toby, Luna, Kira, Rocky, Max, Simón y Nala; promedios de **8,33 minutos** para urgencias y **58,75 minutos** para generales. No se observó discrepancia que requiriera corrección.
+
+## MiniReto 7 · Deshacer y rehacer
+
+### Decisión: pila enlazada
+
+`Pila` reutiliza `Nodo` y guarda el tope en la cabeza de la cadena. Así, `apilar` enlaza un nodo nuevo al tope y `desapilar` avanza el tope al siguiente; ninguna operación desplaza otros datos y ambas son O(1). `verTope`, `estaVacia` y `tamanio` también consultan referencias o un contador en O(1). Se eligen nodos para mantener las operaciones en tiempo constante sin depender de la ampliación interna de un arreglo.
+
+### Traza manual de las acciones del editor
+
+Las pilas se muestran con el **tope a la izquierda**. El historial es el de la mascota Lola. “Eliminar A” elimina el primer registro agregado.
+
+| Paso | Acción | Historial después del paso | Pila deshacer (tope primero) | Pila rehacer (tope primero) |
+| ---: | --- | --- | --- | --- |
+| 1 | Agregar A | `[A]` | `[agregar A]` | `[]` |
+| 2 | Agregar B | `[A, B]` | `[agregar B, agregar A]` | `[]` |
+| 3 | Eliminar A | `[B]` | `[eliminar A, agregar B, agregar A]` | `[]` |
+| 4 | Deshacer eliminación | `[A, B]` | `[agregar B, agregar A]` | `[eliminar A]` |
+| 5 | Deshacer agregado B | `[A]` | `[agregar A]` | `[agregar B, eliminar A]` |
+| 6 | Rehacer agregado B | `[A, B]` | `[agregar B, agregar A]` | `[eliminar A]` |
+| 7 | Agregar C | `[A, B, C]` | `[agregar C, agregar B, agregar A]` | `[]` |
+| 8 | Rehacer sin acciones disponibles | `[A, B, C]` | `[agregar C, agregar B, agregar A]` | `[]` |
+
+El paso 7 vacía la pila de rehacer porque se ejecuta una acción nueva después de deshacer. Por eso el paso 8 no modifica el historial. Deshacer o rehacer con su pila vacía devuelve `null` y no altera el registro.
+
+### Complejidad del editor
+
+| Operación | Complejidad | Motivo |
+| --- | --- | --- |
+| `apilar(dato)` | O(1) | Enlaza un nodo nuevo al tope. |
+| `desapilar()` | O(1) | Avanza el tope a su siguiente nodo. |
+| `verTope()` | O(1) | Lee el dato del nodo tope. |
+| `estaVacia()` / `tamanio()` | O(1) | Consultan una referencia y un contador. |
+| `vaciar()` | O(1) | Descarta la referencia al tope y reinicia el contador. |
+| `Editor.agregar()` | O(1) | La lista agrega al final con su referencia `cola`; las pilas se actualizan en O(1). |
+| `Editor.eliminar()` | O(n) | Busca la atención y guarda la referencia anterior para poder restaurarla. |
+| `Editor.deshacer()` / `rehacer()` | O(n) | El cambio de pila cuesta O(1), pero restaurar o quitar una atención de la lista puede requerir recorrerla. |
+
+`pruebas/editor.js` comprueba la secuencia indicada, los estados de ambas pilas y el historial después de cada acción. También verifica que deshacer y rehacer con pilas vacías no produzcan errores.
