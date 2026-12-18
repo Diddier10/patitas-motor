@@ -479,3 +479,52 @@ Si cada llamada recursiva aplica su propio descuento, Esterilización devuelve `
 ### Verificaciones
 
 `rutaDeServicio(catalogo, 'Gata')` devuelve `Patitas → Cirugías → Esterilización → Gata`; una búsqueda de `Peluquería` devuelve `null`. El rango `$80.000–$150.000` incluye cinco servicios. Las pruebas también comprueban categorías vacías y el paquete de Cirugías de **$702.000**.
+
+## MiniReto 11 · Recursión sobre la lista enlazada
+
+### Diseño de los métodos
+
+Cada método auxiliar recibe el nodo actual. `null` es el caso base porque ya no quedan nodos por procesar.
+
+| Método | Caso base | Reducción | Combinación |
+| --- | --- | --- | --- |
+| `tamanioRecursivo` | `nodo === null` devuelve 0. | Llama con `nodo.siguiente`. | Suma 1 al tamaño de la lista restante. |
+| `costoTotalRecursivo` | `nodo === null` devuelve 0. | Llama con `nodo.siguiente`. | Suma el costo actual al total restante. |
+| `buscarRecursivo(condicion)` | `nodo === null` devuelve `null`. | Si no coincide, llama con `nodo.siguiente`. | Devuelve el primer dato coincidente o el resultado de la llamada siguiente. |
+| `imprimirAlReves` | `nodo === null` retorna sin imprimir. | Llama primero con `nodo.siguiente`. | Imprime el dato al regresar, por eso el último nodo aparece primero. |
+
+### Traza de `imprimirAlReves`
+
+Para tres atenciones `[A, B, C]`, las llamadas bajan hasta `null`; las impresiones ocurren durante el regreso:
+
+```text
+Llamar imprimir(A) → imprimir(B) → imprimir(C) → imprimir(null)
+Regresar: imprimir(C) → imprimir(B) → imprimir(A)
+Salida: C, B, A
+```
+
+La pila de llamadas conserva pendientes las operaciones `imprimir(A)` e `imprimir(B)` mientras baja por los enlaces. Esa pila implícita reemplaza una pila o un arreglo explícitos, pero usa memoria proporcional a la cantidad de nodos.
+
+### Comparación de tiempo y memoria
+
+Sea `n` el número de nodos. Se compara `tamanioRecursivo` con `obtenerTamanio`, y `costoTotalRecursivo` con el recorrido iterativo `costoTotal`.
+
+| Operación | Iterativa: tiempo / memoria | Recursiva: tiempo / memoria |
+| --- | --- | --- |
+| Tamaño | O(1) / O(1), porque `obtenerTamanio` lee el contador. | O(n) / O(n) por las llamadas pendientes. |
+| Costo total | O(n) / O(1). | O(n) / O(n). |
+| Búsqueda | O(n) peor caso / O(1). | O(n) peor caso / O(n) de pila. |
+| Imprimir al revés | O(n) / O(n) usando un arreglo o pila explícitos. | O(n) / O(n) de pila de llamadas. |
+
+### Prueba de 100.000 nodos y decisión
+
+`pruebas/lista-recursiva.js` crea 100.000 atenciones y captura `RangeError: Maximum call stack size exceeded` al ejecutar `tamanioRecursivo()`. La función necesita mantener una llamada pendiente por nodo; la memoria de pila crece como O(n) y supera el límite del entorno. La versión iterativa no crea esos marcos de llamada y procesa la lista sin ese desbordamiento.
+
+| Operación | Versión oficial en Patitas v1.0 | Motivo |
+| --- | --- | --- |
+| Tamaño | `obtenerTamanio()` iterativa | Lee el contador en O(1) y no recorre ni usa pila recursiva. |
+| Costo total | `costoTotal()` iterativa | O(n) de tiempo y O(1) de memoria. |
+| Búsqueda | `buscar()` iterativa | O(n) de tiempo, O(1) de memoria y retorno temprano. |
+| Imprimir al revés | `imprimirAlReves()` recursiva para historiales cortos | Resuelve el ejercicio sin estructura auxiliar explícita; para historiales grandes conviene una variante iterativa con arreglo o pila explícitos para evitar `RangeError`. |
+
+`pruebas/lista-recursiva.js` compara las versiones con los historiales de Lola, Toby y Mía, e incluye el caso límite de 100.000 nodos.

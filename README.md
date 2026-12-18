@@ -48,6 +48,10 @@ La simulación procesa llegadas y prioridades, registra cada atención terminada
 
 El catálogo también busca servicios y sus rutas, calcula paquetes con un descuento único del 10 % y filtra servicios por rango de precio. Las pruebas cubren servicios ausentes y categorías vacías.
 
+### MiniReto 11 · Operaciones recursivas sobre listas
+
+`ListaEnlazada` ofrece versiones recursivas de tamaño, costo total y búsqueda, además de impresión en orden inverso. La prueba las compara con las versiones iterativas usando los historiales de Lola, Toby y Mía, y captura el desbordamiento de pila con 100.000 nodos.
+
 ## Ejecutar
 
 Requiere Node.js. Desde la carpeta del proyecto, ejecuta:
@@ -55,6 +59,7 @@ Requiere Node.js. Desde la carpeta del proyecto, ejecuta:
 ```bash
 node src/reporte.js
 node pruebas/catalogo.js
+node pruebas/lista-recursiva.js
 node pruebas/lista.js
 node pruebas/nodos.js
 node pruebas/cola.js
@@ -68,7 +73,7 @@ node pruebas/recepcion.js
 ## Estructura
 
 - `src/Nodo.js`: clase que representa un nodo.
-- `src/ListaEnlazada.js`: lista enlazada con referencias a cabeza y cola.
+- `src/ListaEnlazada.js`: lista enlazada con inserción, búsqueda, eliminación y operaciones recursivas.
 - `src/Cola.js`: cola FIFO enlazada, basada en `Nodo`.
 - `src/Recepcion.js`: dos colas de recepción con prioridad para urgencias.
 - `src/simulacion.js`: simulación de llegadas, atención y tiempos de espera.
@@ -83,4 +88,5 @@ node pruebas/recepcion.js
 - `pruebas/recepcion.js`: prioridades FIFO y validación de sala vacía.
 - `src/catalogo.js`: catálogo jerárquico con funciones recursivas de conteo, listado, profundidad, búsqueda, rutas, paquetes y rangos.
 - `pruebas/catalogo.js`: verifica las funciones del catálogo, servicios ausentes, categorías vacías y un cambio dinámico en su estructura.
+- `pruebas/lista-recursiva.js`: compara operaciones recursivas/iterativas y reproduce el límite de pila.
 - `bitacora.md`: diagramas y notas de los mini retos.

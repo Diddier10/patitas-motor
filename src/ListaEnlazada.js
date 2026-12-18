@@ -122,6 +122,71 @@ class ListaEnlazada {
   obtenerTamanio() {
     return this.tamanio;
   }
+
+  tamanioRecursivo() {
+    function contarDesde(nodo) {
+      if (nodo === null) {
+        return 0;
+      }
+
+      return 1 + contarDesde(nodo.siguiente);
+    }
+
+    return contarDesde(this.cabeza);
+  }
+
+  costoTotal() {
+    let total = 0;
+    let actual = this.cabeza;
+
+    while (actual !== null) {
+      total += actual.dato.costo ?? 0;
+      actual = actual.siguiente;
+    }
+
+    return total;
+  }
+
+  costoTotalRecursivo() {
+    function sumarDesde(nodo) {
+      if (nodo === null) {
+        return 0;
+      }
+
+      return (nodo.dato.costo ?? 0) + sumarDesde(nodo.siguiente);
+    }
+
+    return sumarDesde(this.cabeza);
+  }
+
+  buscarRecursivo(condicion) {
+    function buscarDesde(nodo) {
+      if (nodo === null) {
+        return null;
+      }
+
+      if (condicion(nodo.dato)) {
+        return nodo.dato;
+      }
+
+      return buscarDesde(nodo.siguiente);
+    }
+
+    return buscarDesde(this.cabeza);
+  }
+
+  imprimirAlReves() {
+    function imprimirDesde(nodo) {
+      if (nodo === null) {
+        return;
+      }
+
+      imprimirDesde(nodo.siguiente);
+      console.log(nodo.dato);
+    }
+
+    imprimirDesde(this.cabeza);
+  }
 }
 
 module.exports = ListaEnlazada;
